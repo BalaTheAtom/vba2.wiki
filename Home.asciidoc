@@ -1,0 +1,44 @@
+Sub Example1()
+Dim objFSO As Object
+Dim objFolder As Object
+Dim objFile As Object
+Dim i As Integer
+Dim wb2 As Workbook
+Dim wb1 As Workbook
+Dim currentSheet As Worksheet
+ Dim rngSource As Range
+    Dim rngTarget As Range
+    Dim iRow As Integer
+    
+'Create an instance of the FileSystemObject
+Set objFSO = CreateObject("Scripting.FileSystemObject")
+'Get the folder object
+Set objFolder = objFSO.GetFolder("H:\Desktop\File Comparision\PROMIS_NH")
+i = 1
+'loops through each file in the directory and prints their names and path
+For Each objFile In objFolder.Files
+ 'print file name
+ Cells(i + 1, 1) = objFile.Name
+'print file path
+
+'Set wb1 = Workbooks.Open(Filename:=objFile.Name)
+
+If InStr(objFile.Name, ".") > 0 Then
+   Filename = Left(objFile.Name, InStr(objFile.Name, ".") - 1)
+End If
+Set wb1 = Workbooks.Add
+wb1.SaveAs "H:\Desktop\Tip\" + Filename + "Validation.xlsx"
+Set wb2 = Workbooks.Open("H:\Desktop\File Comparision\PROMIS_NH\" + objFile.Name)
+ wb2.Sheets(1).Activate
+currentSheet.Select
+        currentSheet.Copy Before:=Workbooks(wb1).Sheets(1)
+
+wb1.Save
+wb1.Close
+wb2.Save
+wb2.Close
+
+ Cells(i + 1, 2) = objFile.Path
+ i = i + 1
+Next objFile
+End Sub
